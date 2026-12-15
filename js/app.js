@@ -587,14 +587,55 @@
     if (!root || typeof QUIZ === 'undefined' || !QUIZ.length) return;
 
     const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+    const ROUND_SIZE = Math.min(10, QUIZ.length);
+    const SEEN_KEY = 'oge-quiz-seen-v1';
     let deck = [];
     let index = 0;
     let score = 0;
     let answered = false;
     let mistakes = [];
 
+    function loadSeen() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSeen(seen) {
+      try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+      } catch (e) {}
+    }
+
+    function pickQuestions() {
+      const seen = loadSeen();
+      // Сначала берём вопросы, которые показывались реже всего; внутри группы порядок случайный.
+      const pool = shuffle(QUIZ.map((item) => ({ item: item, key: item.q }))).map((entry, i) => {
+        entry.rnd = i;
+        return entry;
+      });
+      pool.sort((a, b) => {
+        const sa = Number(seen[a.key]) || 0;
+        const sb = Number(seen[b.key]) || 0;
+        return sa - sb || a.rnd - b.rnd;
+      });
+      const chosen = pool.slice(0, ROUND_SIZE);
+      const fresh = {};
+      QUIZ.forEach((item) => {
+        if (seen[item.q]) fresh[item.q] = Number(seen[item.q]) || 0;
+      });
+      chosen.forEach((entry) => {
+        fresh[entry.key] = (Number(fresh[entry.key]) || 0) + 1;
+      });
+      saveSeen(fresh);
+      return shuffle(chosen.map((entry) => entry.item));
+    }
+
     function buildDeck() {
-      deck = shuffle(QUIZ).map((item) => {
+      deck = pickQuestions().map((item) => {
         const options = shuffle(item.options.map((text, i) => ({ text: text, ok: i === item.correct })));
         return { q: item.q, explain: item.explain, ref: item.ref, options: options };
       });
@@ -603,9 +644,9 @@
     function shell(inner) {
       root.innerHTML =
         '<div class="quiz__head">' +
-          '<span class="section__eyebrow">Тренажёр · ' + QUIZ.length + ' ' + plural(QUIZ.length, ['вопрос', 'вопроса', 'вопросов']) + '</span>' +
+          '<span class="section__eyebrow">Тренажёр · ' + ROUND_SIZE + ' ' + plural(ROUND_SIZE, ['случайный вопрос', 'случайных вопроса', 'случайных вопросов']) + ' из ' + QUIZ.length + '</span>' +
           '<h2 id="quizTitle">Проверь себя</h2>' +
-          '<p class="quiz__lead">Короткие вопросы по ключевым формулам. Выберите ответ — сразу увидите, верно ли, и получите пояснение.</p>' +
+          '<p class="quiz__lead">Короткие вопросы по ключевым формулам. Каждый раз — ' + ROUND_SIZE + ' случайных вопросов из ' + QUIZ.length + ', порядок и варианты ответов перемешиваются. Выберите ответ — сразу увидите, верно ли, и получите пояснение.</p>' +
         '</div>' +
         '<div class="quiz__card">' + inner + '</div>';
     }

@@ -47,6 +47,8 @@
     return a;
   }
 
+  const QUIZ_ROUND_SIZE = 10;
+
   function findCard(id) {
     for (const s of SECTIONS) {
       for (const g of s.groups) {
@@ -175,10 +177,11 @@
   function renderHeroStats() {
     const totalCards = SECTIONS.reduce((sum, s) => sum + s.groups.reduce((acc, g) => acc + g.cards.length, 0), 0);
     const totalGroups = SECTIONS.reduce((sum, s) => sum + s.groups.length, 0);
+    const quizRound = Math.min(QUIZ_ROUND_SIZE, QUIZ.length);
     const stats = [
       [totalCards, 'карточек с формулами и правилами'],
       [totalGroups, 'тематических блоков'],
-      [QUIZ.length, 'вопросов в тренажёре']
+      [quizRound, 'случайных вопросов из ' + QUIZ.length + ' в тренажёре']
     ];
     $('#heroStats').innerHTML = stats.map((st) =>
       '<li class="hero__stat"><span class="hero__stat-num">' + st[0] + '</span><span class="hero__stat-label">' + st[1] + '</span></li>'
@@ -587,7 +590,7 @@
     if (!root || typeof QUIZ === 'undefined' || !QUIZ.length) return;
 
     const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
-    const ROUND_SIZE = Math.min(10, QUIZ.length);
+    const ROUND_SIZE = Math.min(QUIZ_ROUND_SIZE, QUIZ.length);
     const SEEN_KEY = 'oge-quiz-seen-v1';
     let deck = [];
     let index = 0;

@@ -167,7 +167,7 @@
       '<a class="nav-link nav-link--section" href="#quiz" data-spy-link="quiz">' +
         '<span class="nav-glyph" aria-hidden="true">✓</span>' +
         '<span class="nav-label">Проверь себя</span>' +
-        '<span class="nav-count">' + QUIZ.length + '</span>' +
+        '<span class="nav-count" title="' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + ' случайных вопросов из ' + QUIZ.length + '">' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + '</span>' +
       '</a>' +
     '</div>';
 
@@ -181,7 +181,7 @@
     const stats = [
       [totalCards, 'карточек с формулами и правилами'],
       [totalGroups, 'тематических блоков'],
-      [quizRound, 'случайных вопросов из ' + QUIZ.length + ' в тренажёре']
+      [quizRound, 'случайных вопросов в тренажёре']
     ];
     $('#heroStats').innerHTML = stats.map((st) =>
       '<li class="hero__stat"><span class="hero__stat-num">' + st[0] + '</span><span class="hero__stat-label">' + st[1] + '</span></li>'

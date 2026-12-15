@@ -554,13 +554,6 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && key === 'k') {
-        e.preventDefault();
-        if (searchState.isOpen) input.focus();
-        else openSearch();
-        return;
-      }
       if (e.key === 'Escape' && searchState.isOpen) {
         closeSearch(true);
         return;

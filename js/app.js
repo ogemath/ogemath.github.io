@@ -49,6 +49,27 @@
 
   const QUIZ_ROUND_SIZE = 10;
 
+  function animateNumber(el, target, duration, format) {
+    if (!el) return;
+    const fmt = format || ((n) => String(n));
+    if (reduceMotion || !window.requestAnimationFrame) {
+      el.textContent = fmt(target);
+      return;
+    }
+    const start = performance.now();
+    el.textContent = fmt(0);
+
+    function tick(now) {
+      const t = Math.min(1, (now - start) / Math.max(1, duration));
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if (t < 1) window.requestAnimationFrame(tick);
+      else el.textContent = fmt(target);
+    }
+
+    window.requestAnimationFrame(tick);
+  }
+
   function findCard(id) {
     for (const s of SECTIONS) {
       for (const g of s.groups) {
@@ -99,7 +120,7 @@
 
   /* ---------- Отрисовка справочника ---------- */
 
-  function cardTemplate(card) {
+  function cardTemplate(card, index) {
     const parts = [];
     if (card.f) parts.push('<div class="formula">' + card.f + '</div>');
     if (card.list && card.list.length) {
@@ -107,7 +128,8 @@
     }
     if (card.note) parts.push('<p class="card__note">' + card.note + '</p>');
 
-    return '<article class="card' + (card.wide ? ' card--wide' : '') + '" id="card-' + card.id + '">' +
+    const delay = (index % 6) * 45;
+    return '<article class="card reveal' + (card.wide ? ' card--wide' : '') + '" id="card-' + card.id + '" style="--reveal-delay:' + delay + 'ms">' +
       '<h4 class="card__title">' + card.title + '</h4>' +
       parts.join('') +
     '</article>';
@@ -116,11 +138,11 @@
   function groupTemplate(group, section) {
     const countText = group.cards.length + ' ' + plural(group.cards.length, ['карточка', 'карточки', 'карточек']);
     return '<section class="group" id="g-' + group.id + '" data-spy="group" data-spy-id="g-' + group.id + '" data-section="' + section.id + '" aria-labelledby="h-' + group.id + '">' +
-      '<div class="group__head">' +
+      '<div class="group__head reveal">' +
         '<h3 class="group__title" id="h-' + group.id + '">' + group.title + '</h3>' +
         '<span class="group__count">' + countText + '</span>' +
       '</div>' +
-      '<div class="cards">' + group.cards.map(cardTemplate).join('') + '</div>' +
+      '<div class="cards">' + group.cards.map((card, i) => cardTemplate(card, i)).join('') + '</div>' +
     '</section>';
   }
 
@@ -130,7 +152,7 @@
       const cardsCount = section.groups.reduce((sum, g) => sum + g.cards.length, 0);
       const eyebrow = 'Раздел ' + String(i + 1).padStart(2, '0') + ' · ' + cardsCount + ' ' + plural(cardsCount, ['карточка', 'карточки', 'карточек']);
       return '<section class="section theme-' + section.theme + '" id="' + section.id + '" data-spy="section" data-spy-id="' + section.id + '" aria-labelledby="h-' + section.id + '">' +
-        '<header class="section__head">' +
+        '<header class="section__head reveal">' +
           '<div class="section__glyph" aria-hidden="true">' + section.glyph + '</div>' +
           '<div class="section__head-text">' +
             '<span class="section__eyebrow">' + eyebrow + '</span>' +
@@ -183,23 +205,61 @@
       [totalGroups, 'тематических блоков'],
       [quizRound, 'случайных вопросов в тренажёре']
     ];
-    $('#heroStats').innerHTML = stats.map((st) =>
-      '<li class="hero__stat"><span class="hero__stat-num">' + st[0] + '</span><span class="hero__stat-label">' + st[1] + '</span></li>'
+    const list = $('#heroStats');
+    list.innerHTML = stats.map((st) =>
+      '<li class="hero__stat"><span class="hero__stat-num" data-count="' + st[0] + '">' + st[0] + '</span><span class="hero__stat-label">' + st[1] + '</span></li>'
     ).join('');
+    $$('.hero__stat-num', list).forEach((el) => {
+      animateNumber(el, Number(el.dataset.count) || 0, 750);
+    });
+  }
+
+  /* ---------- Появление блоков при прокрутке ---------- */
+
+  function initReveal() {
+    const quizHead = $('#quiz .quiz__head');
+    if (quizHead) quizHead.classList.add('reveal');
+
+    const els = $$('.reveal');
+    if (!els.length) return;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
+
+    els.forEach((el) => io.observe(el));
   }
 
   /* ---------- Тема ---------- */
 
   function initTheme() {
     const btn = $('#themeToggle');
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    function syncMeta() {
+      if (!meta) return;
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      meta.setAttribute('content', dark ? '#0b0d12' : '#f1f2ee');
+    }
+
+    syncMeta();
     if (!btn) return;
+
     btn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('oge-theme', next); } catch (e) {}
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', next === 'dark' ? '#12181b' : '#12272f');
+      syncMeta();
     });
   }
 
@@ -575,6 +635,7 @@
     closeSearch(false);
     const el = document.getElementById(cardId);
     if (!el) return;
+    el.classList.add('is-in');
     try { history.replaceState(null, '', '#' + cardId); } catch (e) {}
     el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     el.classList.remove('is-flash');
@@ -747,7 +808,6 @@
     function renderResult() {
       const total = deck.length;
       const pct = Math.round((score / total) * 100);
-      const ring = 'conic-gradient(var(--accent) ' + pct + '%, var(--accent-soft) ' + pct + '%)';
       let title;
       let text;
 
@@ -774,8 +834,8 @@
 
       shell(
         '<div class="quiz-result">' +
-          '<div class="quiz-result__ring" style="background:' + ring + '">' +
-            '<div class="quiz-result__ring-inner"><b>' + pct + '%</b><span>' + score + ' из ' + total + '</span></div>' +
+          '<div class="quiz-result__ring" id="quizResultRing">' +
+            '<div class="quiz-result__ring-inner"><b id="quizResultPct">' + pct + '%</b><span>' + score + ' из ' + total + '</span></div>' +
           '</div>' +
           '<h3 class="quiz-result__title">' + title + '</h3>' +
           '<p class="quiz-result__text">' + text + '</p>' +
@@ -786,6 +846,20 @@
           '</div>' +
         '</div>'
       );
+
+      const ringEl = root.querySelector('#quizResultRing');
+      const pctEl = root.querySelector('#quizResultPct');
+      if (ringEl) {
+        ringEl.style.setProperty('--p', '0');
+        void ringEl.offsetWidth;
+        if (reduceMotion) {
+          ringEl.style.setProperty('--p', String(pct));
+          if (pctEl) pctEl.textContent = pct + '%';
+        } else {
+          window.requestAnimationFrame(() => ringEl.style.setProperty('--p', String(pct)));
+          animateNumber(pctEl, pct, 850, (n) => n + '%');
+        }
+      }
 
       root.querySelector('#quizRestart').addEventListener('click', () => startQuiz(false));
       $$('[data-open-card]', root).forEach((a) => {
@@ -818,6 +892,7 @@
     initSidebar();
     initSearch();
     initQuiz();
+    initReveal();
     initScroll();
   }
 

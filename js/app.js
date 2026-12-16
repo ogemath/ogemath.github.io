@@ -199,7 +199,7 @@
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('oge-theme', next); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', next === 'dark' ? '#0d1020' : '#5457d6');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#12181b' : '#12272f');
     });
   }
 

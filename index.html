@@ -6,13 +6,14 @@
   <title>ОГЭ по математике — справочник формул и правил</title>
   <meta name="description" content="Справочные материалы для подготовки к ОГЭ по математике: формулы и правила по алгебре, геометрии, вероятности и статистике, таблицы значений и тренажёр самопроверки.">
   <meta name="author" content="Евдокимов Дмитрий, 10Б класс">
-  <meta name="theme-color" content="#12272f">
+  <meta name="theme-color" content="#f1f2ee">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237d1d2b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23efcf8f' stroke-opacity='.55' stroke-width='1.5'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23efcf8f'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231f4bff'/%3E%3Crect x='3.5' y='3.5' width='57' height='57' rx='10' fill='none' stroke='%230b0d12' stroke-width='3'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Arial Black,Arial,sans-serif' font-weight='900' text-anchor='middle' fill='%23d8ff3e'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('oge-theme');
         if (saved === 'dark' || saved === 'light') {
@@ -23,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -32,7 +33,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar__inner">
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
 
       <a class="brand" href="#top" aria-label="ОГЭ по математике — наверх">
@@ -44,14 +45,15 @@
       </a>
 
       <button class="search-trigger" id="searchTrigger" type="button" aria-label="Поиск по справочнику">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="search-trigger__text">Поиск по формулам и темам…</span>
+        <kbd class="search-trigger__kbd" aria-hidden="true">/</kbd>
       </button>
 
       <div class="topbar__actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Сменить тему">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a7 7 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a7 7 0 1 0 10.7 10.7Z"/></svg>
         </button>
       </div>
     </div>
@@ -64,52 +66,74 @@
       <nav class="sidebar__nav" id="sidebarNav"></nav>
       <div class="sidebar__tip">
         <strong>Как искать</strong>
-        <p>Нажмите на строку поиска вверху и введите слово, например «Виета» или «сектор».</p>
+        <p>Нажмите на строку поиска вверху или клавишу <kbd>/</kbd> и введите слово, например «Виета» или «сектор».</p>
       </div>
     </aside>
 
     <main class="main" id="main">
       <section class="hero" aria-labelledby="heroTitle">
-        <div class="hero__bg" aria-hidden="true">
-          <span class="hero__sym hero__sym--1">√x</span>
-          <span class="hero__sym hero__sym--2">πR²</span>
-          <span class="hero__sym hero__sym--3">∑</span>
-          <span class="hero__sym hero__sym--4">△</span>
-          <span class="hero__sym hero__sym--5">x₁,₂</span>
-          <span class="hero__sym hero__sym--6">P(A)</span>
-          <span class="hero__sym hero__sym--7">∠α</span>
-        </div>
         <div class="hero__content">
           <div class="hero__top">
             <span class="hero__badge">
               <span class="hero__badge-dot" aria-hidden="true"></span>
-              Справочник для подготовки к ОГЭ
+              ОГЭ · Математика · 9 класс
             </span>
             <span class="hero__author">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
               <span>Автор: <strong>Евдокимов Дмитрий</strong>, 10Б класс</span>
             </span>
           </div>
           <h1 id="heroTitle">Вся математика для ОГЭ — <span class="hl">в одном месте</span></h1>
-          <p class="hero__lead">Формулы, правила и графики по алгебре, геометрии, вероятности и статистике. Ищите по названию или формуле, повторяйте по разделам и проверяйте себя в тренажёре.</p>
+          <p class="hero__lead">Формулы, правила и графики по алгебре, геометрии, вероятности и статистике — коротко и по делу. Ищите по названию или формуле, повторяйте по разделам и проверяйте себя в тренажёре.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#algebra">
               Начать повторение
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </a>
             <a class="btn btn--ghost" href="#quiz">Проверить себя</a>
           </div>
           <ul class="hero__stats" id="heroStats"></ul>
         </div>
         <figure class="hero__emblem">
-          <img src="img/school-logo.webp" width="1024" height="1024" alt="Герб школы № 464 Пушкинского района Санкт-Петербурга">
-          <figcaption>Школа № 464<br>Пушкинский район Санкт-Петербурга</figcaption>
+          <span class="hero__emblem-tag" aria-hidden="true">9 класс</span>
+          <div class="hero__emblem-plate">
+            <img src="img/school-logo.webp" width="1024" height="1024" alt="Герб школы № 464 Пушкинского района Санкт-Петербурга">
+          </div>
+          <figcaption>
+            <strong>Школа № 464</strong>
+            <span>Пушкинский район Санкт-Петербурга</span>
+          </figcaption>
         </figure>
       </section>
 
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span>D = b² − 4ac</span><i>✦</i>
+            <span>a² + b² = c²</span><i>✦</i>
+            <span>x₁,₂ = (−b ± √D) / 2a</span><i>✦</i>
+            <span>S = πR²</span><i>✦</i>
+            <span>P(A) = m / n</span><i>✦</i>
+            <span>sin²α + cos²α = 1</span><i>✦</i>
+            <span>x₁ · x₂ = c / a</span><i>✦</i>
+            <span>S = ½ · a · h</span><i>✦</i>
+          </div>
+          <div class="ticker__group">
+            <span>D = b² − 4ac</span><i>✦</i>
+            <span>a² + b² = c²</span><i>✦</i>
+            <span>x₁,₂ = (−b ± √D) / 2a</span><i>✦</i>
+            <span>S = πR²</span><i>✦</i>
+            <span>P(A) = m / n</span><i>✦</i>
+            <span>sin²α + cos²α = 1</span><i>✦</i>
+            <span>x₁ · x₂ = c / a</span><i>✦</i>
+            <span>S = ½ · a · h</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
       <div id="content"></div>
 
-      <section class="quiz theme-indigo" id="quiz" aria-labelledby="quizTitle"></section>
+      <section class="quiz theme-indigo" id="quiz" data-spy="quiz" data-spy-id="quiz" aria-labelledby="quizTitle"></section>
 
       <footer class="footer">
         <div class="footer__brand">
@@ -125,17 +149,17 @@
   </div>
 
   <button class="to-top" id="toTop" type="button" aria-label="Наверх" hidden>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
 
   <div class="search-modal" id="searchModal" hidden role="dialog" aria-modal="true" aria-label="Поиск по справочнику">
     <div class="search-modal__backdrop" data-close-search></div>
     <div class="search-modal__panel" role="document">
       <div class="search-modal__input-wrap">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="Например: дискриминант, площадь круга, Виета…" autocomplete="off" spellcheck="false" aria-label="Поисковый запрос">
         <button class="icon-btn icon-btn--sm" type="button" data-close-search aria-label="Закрыть поиск">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       <div class="search-modal__hint" id="searchHint">Начните вводить запрос — поиск идёт по названиям, формулам и пояснениям.</div>
@@ -143,11 +167,11 @@
     </div>
   </div>
 
-  <script src="js/data-core.js?v=8"></script>
-  <script src="js/data-algebra.js?v=8"></script>
-  <script src="js/data-geometry.js?v=8"></script>
-  <script src="js/data-misc.js?v=8"></script>
-  <script src="js/data-quiz.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/data-core.js?v=9"></script>
+  <script src="js/data-algebra.js?v=9"></script>
+  <script src="js/data-geometry.js?v=9"></script>
+  <script src="js/data-misc.js?v=9"></script>
+  <script src="js/data-quiz.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
 </body>
 </html>

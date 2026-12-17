@@ -148,14 +148,11 @@
 
   function renderContent() {
     const content = $('#content');
-    content.innerHTML = SECTIONS.map((section, i) => {
-      const cardsCount = section.groups.reduce((sum, g) => sum + g.cards.length, 0);
-      const eyebrow = 'Раздел ' + String(i + 1).padStart(2, '0') + ' · ' + cardsCount + ' ' + plural(cardsCount, ['карточка', 'карточки', 'карточек']);
+    content.innerHTML = SECTIONS.map((section) => {
       return '<section class="section theme-' + section.theme + '" id="' + section.id + '" data-spy="section" data-spy-id="' + section.id + '" aria-labelledby="h-' + section.id + '">' +
         '<header class="section__head reveal">' +
           '<div class="section__glyph" aria-hidden="true">' + section.glyph + '</div>' +
           '<div class="section__head-text">' +
-            '<span class="section__eyebrow">' + eyebrow + '</span>' +
             '<h2 id="h-' + section.id + '">' + section.title + '</h2>' +
             '<p>' + section.intro + '</p>' +
           '</div>' +
@@ -189,7 +186,7 @@
       '<a class="nav-link nav-link--section" href="#quiz" data-spy-link="quiz">' +
         '<span class="nav-glyph" aria-hidden="true">✓</span>' +
         '<span class="nav-label">Проверь себя</span>' +
-        '<span class="nav-count" title="' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + ' случайных вопросов из ' + QUIZ.length + '">' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + '</span>' +
+        '<span class="nav-count" title="' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + ' вопросов из ' + QUIZ.length + '">' + Math.min(QUIZ_ROUND_SIZE, QUIZ.length) + '</span>' +
       '</a>' +
     '</div>';
 
@@ -203,7 +200,7 @@
     const stats = [
       [totalCards, 'карточек с формулами и правилами'],
       [totalGroups, 'тематических блоков'],
-      [quizRound, 'случайных вопросов в тренажёре']
+      [quizRound, 'вопросов в тренажёре']
     ];
     const list = $('#heroStats');
     list.innerHTML = stats.map((st) =>
@@ -708,9 +705,8 @@
     function shell(inner) {
       root.innerHTML =
         '<div class="quiz__head">' +
-          '<span class="section__eyebrow">Тренажёр · ' + ROUND_SIZE + ' ' + plural(ROUND_SIZE, ['случайный вопрос', 'случайных вопроса', 'случайных вопросов']) + ' из ' + QUIZ.length + '</span>' +
           '<h2 id="quizTitle">Проверь себя</h2>' +
-          '<p class="quiz__lead">Короткие вопросы по ключевым формулам. Каждый раз — ' + ROUND_SIZE + ' случайных вопросов из ' + QUIZ.length + ', порядок и варианты ответов перемешиваются. Выберите ответ — сразу увидите, верно ли, и получите пояснение.</p>' +
+          '<p class="quiz__lead">Каждый раз — ' + Math.min(ROUND_SIZE, QUIZ.length) + ' вопросов из ' + QUIZ.length + ', порядок и варианты ответов меняются. После ответа сразу видно, верно ли, и есть пояснение.</p>' +
         '</div>' +
         '<div class="quiz__card">' + inner + '</div>';
     }
@@ -813,16 +809,16 @@
 
       if (pct >= 90) {
         title = 'Отлично!';
-        text = 'Формулы у вас в надёжных руках. Можно переходить к решению вариантов.';
+        text = 'Почти всё верно. Можно переходить к вариантам ОГЭ.';
       } else if (pct >= 70) {
-        title = 'Хороший результат!';
-        text = 'Основное вы помните. Загляните в темы, где ошиблись, и попробуйте ещё раз.';
+        title = 'Хорошо!';
+        text = 'Основное вы помните. Посмотрите темы, где ошиблись, и попробуйте ещё раз.';
       } else if (pct >= 50) {
-        title = 'Есть над чем поработать';
-        text = 'Половина формул уже освоена. Повторите отмеченные темы и вернитесь к тренажёру.';
+        title = 'Есть пробелы';
+        text = 'Половина ответов верная. Повторите темы с ошибками и пройдите тренажёр ещё раз.';
       } else {
-        title = 'Стоит повторить формулы';
-        text = 'Не расстраивайтесь: пройдитесь по справочнику и возвращайтесь — с каждым разом будет получаться лучше.';
+        title = 'Стоит повторить';
+        text = 'Пройдитесь по справочнику и возвращайтесь к тренажёру.';
       }
 
       const mistakesHtml = mistakes.length
@@ -830,7 +826,7 @@
             '<h4>Что повторить</h4>' +
             '<ul>' + mistakes.map((m) => '<li><a href="#card-' + m.ref + '" data-open-card="card-' + m.ref + '">' + m.title + '</a></li>').join('') + '</ul>' +
           '</div>'
-        : '<p class="quiz-result__perfect">Ни одной ошибки — так держать!</p>';
+        : '<p class="quiz-result__perfect">Ни одной ошибки.</p>';
 
       shell(
         '<div class="quiz-result">' +

@@ -244,19 +244,20 @@
 
     function syncMeta() {
       if (!meta) return;
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      meta.setAttribute('content', dark ? '#0b0d12' : '#f1f2ee');
+      const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+      meta.setAttribute('content', dark ? '#040807' : '#f1f6f3');
     }
 
     syncMeta();
     if (!btn) return;
 
     btn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('oge-theme', next); } catch (e) {}
       syncMeta();
+      document.dispatchEvent(new CustomEvent('oge-theme'));
     });
   }
 
@@ -878,9 +879,152 @@
     startQuiz(true);
   }
 
+  /* ---------- Фоновая сеть «созвездий» ---------- */
+
+  function initBackdrop() {
+    const canvas = document.getElementById('bgNet');
+    if (!canvas) return;
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let nodes = [];
+    let raf = 0;
+    let running = false;
+    let palette = null;
+
+    function readPalette() {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      palette = light
+        ? { line: [16, 138, 106], node: [16, 138, 106], bright: [12, 143, 114], aLine: 0.2, aNode: 0.5 }
+        : { line: [86, 232, 187], node: [110, 240, 195], bright: [130, 255, 210], aLine: 0.2, aNode: 0.62 };
+    }
+
+    function seed() {
+      const count = Math.max(22, Math.min(74, Math.round((w * h) / 26000)));
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.05 + Math.random() * 0.12;
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 0.9 + Math.random() * 1.2,
+          bright: Math.random() < 0.18
+        });
+      }
+    }
+
+    function draw() {
+      if (!palette) readPalette();
+      const p = palette;
+      const maxD = Math.min(200, Math.max(120, Math.min(w, h) * 0.21));
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > maxD * maxD) continue;
+          const d = Math.sqrt(d2);
+          const alpha = p.aLine * (1 - d / maxD);
+          ctx.strokeStyle = 'rgba(' + p.line[0] + ',' + p.line[1] + ',' + p.line[2] + ',' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      for (const n of nodes) {
+        if (n.bright) {
+          const c = p.bright;
+          ctx.shadowColor = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.9)';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + p.aNode + ')';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + 0.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          const c = p.node;
+          ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (p.aNode * 0.72).toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function step() {
+      for (const n of nodes) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = w + 20;
+        else if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20;
+        else if (n.y > h + 20) n.y = -20;
+      }
+      draw();
+      raf = window.requestAnimationFrame(step);
+    }
+
+    function start() {
+      if (reduceMotion) { draw(); return; }
+      if (running) return;
+      running = true;
+      raf = window.requestAnimationFrame(step);
+    }
+
+    function stop() {
+      running = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+      if (reduceMotion) draw();
+    }
+
+    readPalette();
+    resize();
+    start();
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+    document.addEventListener('oge-theme', () => {
+      readPalette();
+      if (!running) draw();
+    });
+  }
+
   /* ---------- Старт ---------- */
 
   function init() {
+    initBackdrop();
     renderContent();
     renderSidebar();
     renderHeroStats();

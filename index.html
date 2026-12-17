@@ -6,7 +6,7 @@
   <title>ОГЭ по математике — справочник формул и правил</title>
   <meta name="description" content="Справочные материалы для подготовки к ОГЭ по математике: формулы и правила по алгебре, геометрии, вероятности и статистике, таблицы значений и тренажёр самопроверки.">
   <meta name="author" content="Евдокимов Дмитрий, 10Б класс">
-  <meta name="theme-color" content="#f1f2ee">
+  <meta name="theme-color" content="#040807">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -17,17 +17,16 @@
       document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('oge-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      } catch (e) {}
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
+  <canvas class="bg-net" id="bgNet" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
@@ -168,11 +167,11 @@
     </div>
   </div>
 
-  <script src="js/data-core.js?v=12"></script>
-  <script src="js/data-algebra.js?v=12"></script>
-  <script src="js/data-geometry.js?v=12"></script>
-  <script src="js/data-misc.js?v=12"></script>
-  <script src="js/data-quiz.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/data-core.js?v=13"></script>
+  <script src="js/data-algebra.js?v=13"></script>
+  <script src="js/data-geometry.js?v=13"></script>
+  <script src="js/data-misc.js?v=13"></script>
+  <script src="js/data-quiz.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

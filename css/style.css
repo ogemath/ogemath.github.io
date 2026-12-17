@@ -268,18 +268,34 @@ kbd {
   justify-content: center;
   width: 42px;
   height: 42px;
-  padding: 1px;
+  padding: 0;
   flex-shrink: 0;
   border-radius: 11px;
   border: 2px solid #0b0d12;
-  background: #ffffff;
+  background-color: #1f4bff;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.3px);
+  background-size: 6px 6px;
   box-shadow: 3px 3px 0 var(--hard);
   overflow: hidden;
   transition: transform 0.2s var(--ease);
 }
-.brand__logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand__logo img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  padding: 1px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1.5px solid #0b0d12;
+  background: #ffffff;
+  box-shadow: 1.5px 1.5px 0 rgba(11, 13, 18, 0.8);
+  transform: rotate(-3deg);
+  transition: transform 0.2s var(--ease);
+}
 .brand:hover .brand__logo { transform: rotate(-6deg) translateY(-1px); }
+.brand:hover .brand__logo img { transform: rotate(0deg) scale(1.04); }
 .brand__logo--sm { width: 40px; height: 40px; border-radius: 10px; box-shadow: 2px 2px 0 var(--hard); }
+.brand__logo--sm img { width: 28px; height: 28px; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand__text strong {
   font-family: var(--font-display);
@@ -1651,6 +1667,7 @@ kbd {
 @media (max-width: 760px) {
   .topbar__inner { padding: 0 14px; gap: 10px; }
   .brand__logo { width: 40px; height: 40px; }
+  .brand__logo img { width: 28px; height: 28px; }
   .main { padding: 14px 14px 40px; }
 
   .hero {
@@ -1733,6 +1750,7 @@ kbd {
 @media (max-width: 420px) {
   .brand__text strong { font-size: 0.95rem; }
   .brand__logo { width: 38px; height: 38px; }
+  .brand__logo img { width: 26px; height: 26px; }
   .icon-btn { width: 40px; height: 40px; }
   .search-trigger { width: 40px; height: 40px; }
   .hero { padding: 20px 14px; }
